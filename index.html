@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ermittler-Prep | StPO &amp; StGB E-Learning</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-hover: #19243e;
+      --bg-subtle: #1e293b;
+      --border: #28354f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-blue-hover: #2563eb;
+      --accent-gold: #eab308;
+      --accent-gold-bg: rgba(234, 179, 8, 0.12);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --radius: 12px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 4rem;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #11192e 0%, var(--bg-main) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .badge-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold) 50%, #111827 50%);
+      border: 2px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stat-pill span.val {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 1rem;
+      background: var(--bg-subtle);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Controls */
+    .controls {
+      margin: 1.5rem auto 1.25rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .filter-group, .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      padding: 0.5rem 0.9rem;
+      transition: all 0.18s ease;
+    }
+
+    button:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    button.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+
+    button.gold-active {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    button.danger-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Main Content */
+    main {
+      padding: 0 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-stpo {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .tag-stgb {
+      background: rgba(234, 179, 8, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .tag-art {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      text-transform: none;
+    }
+
+    .bookmark-btn {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .bookmark-btn.bookmarked {
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .question-number {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+      line-height: 1.55;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #233047;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #ecfdf5;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #064e3b;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fef2f2;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Explanation Box */
+    .explanation {
+      margin-top: 1.35rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 4px solid var(--accent-blue);
+      font-size: 0.93rem;
+    }
+
+    .explanation.is-correct {
+      border-left-color: var(--success);
+    }
+
+    .explanation.is-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .praxis-tip {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .praxis-tip strong {
+      color: var(--accent-gold);
+    }
+
+    /* Navigation Footer inside Quiz */
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      padding: 0.65rem 1.25rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    /* Summary View */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .summary-box .big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .summary-box .label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.25rem;
+      }
+      .question-text {
+        font-size: 1.02rem;
+      }
+      .stats-bar {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="badge-emblem">UR</div>
+          <div>
+            <h1>Ermittler-Trainer CH (StPO &amp; StGB)</h1>
+            <p>Falltraining &amp; Prüfungs-Prep • Stand StPO-Revision 2024</p>
+          </div>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-pill">Gelöst: <span class="val" id="stat-answered">0/22</span></div>
+          <div class="stat-pill">Quote: <span class="val" id="stat-accuracy">0%</span></div>
+          <div class="stat-pill">Merkliste: <span class="val" id="stat-bookmarks">0</span></div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container controls">
+    <div class="filter-group" id="category-filters">
+      <button class="active" data-filter="ALL">Alle (22)</button>
+      <button data-filter="StPO">StPO (12)</button>
+      <button data-filter="StGB">StGB (10)</button>
+      <button data-filter="BOOKMARK">★ Merkliste</button>
+      <button data-filter="WRONG">✕ Falsche wiederholen</button>
+    </div>
+
+    <div class="mode-group">
+      <button class="active" id="mode-quiz">Quiz-Modus</button>
+      <button id="mode-catalog">Alle Aufgaben &amp; Lösungen</button>
+      <button id="btn-shuffle" title="Reihenfolge mischen">⇄ Mischen</button>
+      <button class="danger-btn" id="btn-reset" title="Fortschritt zurücksetzen">↺ Reset</button>
+    </div>
+  </div>
+
+  <main class="container" id="app-root"></main>
+
+  <script>
+    const QUESTIONS = [
+      // --- StPO (12 Fragen) ---
+      {
+        id: 1,
+        category: "StPO",
+        article: "Art. 158 & Art. 141 StPO",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Du führst als Ermittler eine Einvernahme mit einer Person durch, gegen die bereits ein konkreter Tatverdacht besteht. Aus Versehen unterlässt du zu Beginn der Einvernahme die Belehrung über das Aussageverweigerungsrecht und das Recht auf einen Verteidiger. Die Person legt ein Geständnis ab. Wie ist diese Aussage rechtlich zu werten?",
+        options: [
+          "Sie ist absolut unverwertbar (Beweisverwertungsverbot).",
+          "Sie ist verwertbar, sofern die Belehrung am Ende der Einvernahme im Protokoll nachgeholt und unterzeichnet wird.",
+          "Sie ist verwertbar, wenn es sich um ein schweres Verbrechen handelt (Interessenabwägung nach Art. 141 Abs. 2 StPO).",
+          "Sie ist nur als Indiz verwertbar, darf aber nicht als Hauptbeweis dienen."
+        ],
+        correct: 0,
+        explanation: "Gemäss Art. 158 Abs. 2 StPO sind Einvernahmen ohne vorgängige Hinweise nach Art. 158 Abs. 1 StPO nicht verwertbar. Es handelt sich um ein absolutes Beweisverwertungsverbot im Sinne von Art. 141 Abs. 1 StPO – eine Heilung durch nachträgliche Belehrung ist nicht möglich.",
+        tip: "Sobald sich während einer Befragung als Auskunftsperson ein Tatverdacht gegen diese Person ergibt, sofort unterbrechen, Rollenwechsel eröffnen und formell nach Art. 158 Abs. 1 StPO belehren!"
+      },
+      {
+        id: 2,
+        category: "StPO",
+        article: "Art. 217 & Art. 219 Abs. 4 StPO",
+        difficulty: "Praxis-Fall",
+        question: "Eine Person wird am Dienstag um 14:30 Uhr wegen dringenden Verdachts auf gewerbsmässigen Einbruchdiebstahl von der Polizei vorläufig festgenommen. Bis wann muss sie spätestens der Staatsanwaltschaft zugeführt werden?",
+        options: [
+          "Bis Mittwoch um 14:30 Uhr (maximal 24 Stunden ab Festnahme).",
+          "Bis Donnerstag um 14:30 Uhr (maximal 48 Stunden ab Festnahme).",
+          "Bis Mittwoch um 24:00 Uhr.",
+          "Bis Donnerstag um 02:30 Uhr (36 Stunden inklusive Transportzeit)."
+        ],
+        correct: 0,
+        explanation: "Nach Art. 219 Abs. 4 StPO darf die vorläufige Festnahme bis zur Zuführung an die Staatsanwaltschaft höchstens 24 Stunden dauern. Beantragt die Staatsanwaltschaft danach Untersuchungshaft, hat sie dies innert 48 Stunden seit der Festnahme beim Zwangsmassnahmengericht (ZMG) zu tun (Art. 224 Abs. 2 StPO).",
+        tip: "Merke die Kette: 24h Polizei -> 48h Staatsanwaltschaft (Antrag an ZMG) -> 48h ZMG-Entscheid (Art. 226 Abs. 1 StPO). Bei blosser Übertretung ohne Haftgründe gilt max. 3 Stunden (Art. 219 Abs. 5 StPO)."
+      },
+      {
+        id: 3,
+        category: "StPO",
+        article: "Art. 248 & Art. 248a StPO (Rev. 2024)",
+        difficulty: "StPO-Revision 2024",
+        question: "Bei einer Hausdurchsuchung stellst du ein Smartphone und geschäftliche Unterlagen sicher. Der Beschuldigte verlangt sofort die Siegelung wegen Geschäfts- und Berufsgeheimnissen. Wer entscheidet im Vorverfahren über das Entsiegelungsgesuch und welche Frist gilt für die Staatsanwaltschaft?",
+        options: [
+          "Das Zwangsmassnahmengericht (ZMG); die Staatsanwaltschaft muss das Entsiegelungsgesuch innert 20 Tagen stellen.",
+          "Die Oberstaatsanwaltschaft; Frist beträgt 10 Tage.",
+          "Das Zwangsmassnahmengericht (ZMG); Frist beträgt 30 Tage.",
+          "Der leitende Ermittler der Kriminalpolizei nach Rücksprache mit dem Verfahrensleiter innert 14 Tagen."
+        ],
+        correct: 0,
+        explanation: "Seit der StPO-Revision per 1. Januar 2024 regelt Art. 248a StPO das Verfahren: Im Vorverfahren entscheidet das Zwangsmassnahmengericht (ZMG) über das Entsiegelungsgesuch (Art. 248a Abs. 1 lit. a StPO). Stellt die Staatsanwaltschaft innert 20 Tagen kein Entsiegelungsgesuch, werden die versiegelten Aufzeichnungen/Gegenstände der berechtigten Person zurückgegeben (Art. 248 Abs. 3 StPO).",
+        tip: "Versiegelte Datenträger dürfen von der Polizei keinesfalls vorher eingesehen oder gespiegelt/ausgewertet werden – sofort manipulationssicher verpacken und versiegeln!"
+      },
+      {
+        id: 4,
+        category: "StPO",
+        article: "Art. 246 & Art. 241 StPO",
+        difficulty: "Prüfungs-Falle",
+        question: "Du kontrollierst einen Tatverdächtigen wegen Betäubungsmittelhandels. Sein Mobiltelefon liegt entsperrt auf dem Tisch vor ihm. Darfst du ohne weitere Anordnung direkt die WhatsApp-Chats durchsuchen und abfotografieren?",
+        options: [
+          "Nein, die Durchsuchung von Aufzeichnungen (inkl. Mobiltelefonen) erfordert grundsätzlich einen schriftlichen Befehl der Staatsanwaltschaft.",
+          "Ja, wenn das Telefon bereits entsperrt ist und kein Passwort umgangen werden muss.",
+          "Ja, das fällt unter die allgemeine Sicherstellungskompetenz der Polizei nach Art. 263 StPO.",
+          "Nur wenn die Chats nicht älter als 30 Tage sind."
+        ],
+        correct: 0,
+        explanation: "Die Durchsuchung von Schriften und elektronischen Aufzeichnungen (Art. 246 StPO) ist eine Zwangsmassnahme, die gemäss Art. 241 Abs. 1 StPO einen schriftlichen Befehl der Staatsanwaltschaft voraussetzt. Eine Ausnahme gilt nur bei Gefahr im Verzug (Art. 241 Abs. 3 StPO), wobei die Staatsanwaltschaft unverzüglich zu informieren ist.",
+        tip: "Trenne strikt zwischen vorläufiger Sicherstellung (Flugmodus/Faraday-Bag zur Beweissicherung) und der eigentlichen Durchsuchung/Auswertung (Art. 246 StPO)."
+      },
+      {
+        id: 5,
+        category: "StPO",
+        article: "Art. 285a vs. Art. 298a StPO",
+        difficulty: "Ermittler-Spezialwissen",
+        question: "Worin besteht der zentrale rechtliche Unterschied zwischen einer «verdeckten Ermittlung» (Art. 285a StPO) und einer «verdeckten Fahndung» (Art. 298a StPO)?",
+        options: [
+          "Bei der verdeckten Ermittlung tritt der Polizist mit einer durch Urkunden abgesicherten falschen Identität (Legende) auf und es braucht eine Genehmigung des ZMG; bei der verdeckten Fahndung besteht keine Urkunden-Legende.",
+          "Verdeckte Fahndung darf nur durch private Detektive durchgeführt werden, verdeckte Ermittlung nur durch die Bundeskriminalpolizei.",
+          "Verdeckte Ermittlungen sind nur bei Übertretungen zulässig, verdeckte Fahndungen nur bei Verbrechen.",
+          "Es gibt keinen rechtlichen Unterschied; beide Begriffe werden synonym verwendet."
+        ],
+        correct: 0,
+        explanation: "Gemäss Art. 285a StPO agiert ein verdeckter Ermittler mit einer durch Urkunden abgesicherten falschen Identität (Legende), was einen Katalogstraftatbestand (Art. 286 Abs. 2 StPO) und die Genehmigung des ZMG (Art. 289 StPO) erfordert. Verdeckte Fahnder (Art. 298a StPO, z.B. bei Scheinkäufen auf Social Media oder im Milieu) besitzen keine durch Urkunden abgesicherte Legende und können im polizeilichen Ermittlungsverfahren (bei >1 Monat mit Genehmigung der StA) eingesetzt werden.",
+        tip: "In Ermittlungs-Assessments ein absoluter Klassiker: Legende mit Urkunden = ZMG-Pflicht (Art. 285a); blosses Verschweigen der Polizeieigenschaft ohne Urkunden = verdeckte Fahndung (Art. 298a)."
+      },
+      {
+        id: 6,
+        category: "StPO",
+        article: "Art. 147 StPO",
+        difficulty: "Praxis-Fall",
+        question: "Die Staatsanwaltschaft hat die Untersuchung bereits eröffnet. Du führst im Auftrag der Staatsanwaltschaft eine Einvernahme eines Mitbeschuldigten durch, ohne die Verteidigung des Hauptbeschuldigten über den Termin zu informieren. Der Mitbeschuldigte belastet den Hauptbeschuldigten schwer. Folge?",
+        options: [
+          "Die Einvernahme darf nicht zulasten des Hauptbeschuldigten verwertet werden (Art. 147 Abs. 4 StPO).",
+          "Die Aussage ist voll verwertbar, da die Polizei eigenständig ermittelt.",
+          "Die Aussage ist verwertbar, wenn der Hauptbeschuldigte das Protokoll nachträglich lesen darf.",
+          "Das gesamte Strafverfahren muss eingestellt werden."
+        ],
+        correct: 0,
+        explanation: "Nach Art. 147 Abs. 1 StPO haben die Parteien das Recht, bei Beweiserhebungen durch Staatsanwaltschaft und Gerichte (inkl. delegierter polizeilicher Einvernahmen nach Art. 312 StPO) anwesend zu sein und Fragen zu stellen. Beweise, die in Verletzung von Art. 147 StPO erhoben wurden, dürfen nicht zulasten der Partei verwertet werden, die nicht anwesend war (Art. 147 Abs. 4 StPO).",
+        tip: "Beachte zudem die StPO-Revision 2024 (Art. 101 Abs. 1bis / Art. 147 Abs. 1bis StPO): Eine Einschränkung der Teilnahme-/Akteneinsichtsrechte vor der ersten Einvernahme eines Mitbeschuldigten ist nur noch bei konkreten Anhaltspunkten für Kollusions-/Beeinflussungsgefahr durch Verfügung der StA zulässig."
+      },
+      {
+        id: 7,
+        category: "StPO",
+        article: "Art. 130 & Art. 131 StPO",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Wann liegt gemäss Art. 130 StPO ein Fall von notwendiger Verteidigung vor?",
+        options: [
+          "Unter anderem wenn die Untersuchungshaft (inkl. vorläufige Festnahme) mehr als 10 Tage gedauert hat oder eine Freiheitsstrafe von mehr als einem Jahr droht.",
+          "Bei jedem Vergehen im Strassenverkehr.",
+          "Sobald der Beschuldigte über ein monatliches Nettoeinkommen unter CHF 3'000.– verfügt.",
+          "Ausschliesslich bei Tötungsdelikten."
+        ],
+        correct: 0,
+        explanation: "Art. 130 StPO listet die Fälle notwendiger Verteidigung abschliessend auf: u.a. Untersuchungshaft von mehr als 10 Tagen (lit. a), drohende Freiheitsstrafe von mehr als 1 Jahr oder freiheitsentziehende Massnahme (lit. b), oder Unfähigkeit zur Wahrung der eigenen Interessen (lit. c). War die notwendige Verteidigung erkennbar und wurde noch kein Verteidiger bestellt, sind vorher erhobene Beweise nur verwertbar, wenn der Beschuldigte auf eine Wiederholung verzichtet (Art. 131 Abs. 3 StPO).",
+        tip: "Wenn bei einer Einvernahme klar wird, dass eine Freiheitsstrafe von über einem Jahr im Raum steht (z.B. schwerer Raub, gewerbsmässiger Betrug), sofort die Staatsanwaltschaft zwecks Bestellung einer notwendigen Verteidigung einschalten!"
+      },
+      {
+        id: 8,
+        category: "StPO",
+        article: "Art. 178 lit. d & Art. 142 Abs. 2 StPO",
+        difficulty: "Prüfungs-Falle",
+        question: "In welcher Verfahrensrolle befragt die Polizei im selbstständigen polizeilichen Ermittlungsverfahren (ohne spezifische Delegation der Staatsanwaltschaft) unbeteiligte Beobachter eines Verkehrsunfalls oder Einbruchs?",
+        options: [
+          "Als Auskunftspersonen (Art. 178 lit. d StPO).",
+          "Als Zeugen unter Strafandrohung von Art. 307 StGB.",
+          "Als beschuldigte Personen.",
+          "Als Sachverständige."
+        ],
+        correct: 0,
+        explanation: "Zeugeneinvernahmen sind grundsätzlich der Staatsanwaltschaft und den Gerichten vorbehalten (Art. 142 Abs. 1 StPO). Die Polizei befragt Personen, die nicht als beschuldigte Personen in Betracht kommen, im polizeilichen Ermittlungsverfahren als Auskunftspersonen (Art. 178 lit. d StPO). Nur wenn die Kantone bestimmte Polizeiangehörige explizit zur Zeugeneinvernahme ermächtigen (Art. 142 Abs. 2 StPO), ist eine polizeiliche Zeugeneinvernahme zulässig.",
+        tip: "Auskunftspersonen nach Art. 178 lit. d StPO sind nicht zur Aussage verpflichtet (Art. 180 Abs. 1 StPO) – im Gegensatz zu Zeugen, die grundsätzlich aussagepflichtig sind und unter Art. 307 StGB (falsches Zeugnis) stehen!"
+      },
+      {
+        id: 9,
+        category: "StPO",
+        article: "Art. 168 StPO",
+        difficulty: "Praxis-Fall",
+        question: "Welche der folgenden Personen hat im Strafverfahren KEIN Zeugnisverweigerungsrecht aufgrund persönlicher Beziehungen nach Art. 168 StPO?",
+        options: [
+          "Der Cousin des Beschuldigten.",
+          "Die faktische Lebenspartnerin, mit der der Beschuldigte ein gemeinsames Kind hat.",
+          "Der Halbbruder des Beschuldigten.",
+          "Die geschiedene Ehefrau des Beschuldigten."
+        ],
+        correct: 0,
+        explanation: "Art. 168 Abs. 1 StPO gewährt das Zeugnisverweigerungsrecht Ehegatten (auch nach Scheidung, Abs. 2), faktischen Lebenspartnern (insb. mit gemeinsamen Kindern, lit. a), Verwandten und Verschwägerten in gerader Linie (lit. b & c), Geschwistern und Halbgeschwistern (lit. d) sowie Stiefeltern/-kindern/-geschwistern (lit. f). Cousins/Cousinen sind Verwandte in der Seitenlinie 4. Grades und haben kein Zeugnisverweigerungsrecht.",
+        tip: "Unbedingt die Liste in Art. 168 Abs. 1 lit. a–g StPO auswendig kennen – vor jeder Befragung als Zeuge oder Auskunftsperson muss das Verwandtschaftsverhältnis abgeklärt werden."
+      },
+      {
+        id: 10,
+        category: "StPO",
+        article: "Art. 255 StPO",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Wann darf die Polizei selbstständig (ohne vorgängigen Befehl der Staatsanwaltschaft) einen Wangenschleimhautabstrich (WSA) zur Erstellung eines DNA-Profils anordnen?",
+        options: [
+          "Bei der beschuldigten Person zur Aufklärung eines Verbrechens oder eines Vergehens.",
+          "Auch bei einer reinen Übertretung (z.B. einfache Tätlichkeit).",
+          "Bei einer Massenuntersuchung eines ganzen Quartiers bei Gefahr im Verzug.",
+          "Nie – DNA-Proben erfordern immer einen vorgängigen Entscheid des Zwangsmassnahmengerichts."
+        ],
+        correct: 0,
+        explanation: "Gemäss Art. 255 Abs. 2 lit. a StPO kann die Polizei die nicht-invasive Probenahme (Wangenschleimhautabstrich) bei einer beschuldigten Person zur Aufklärung eines Verbrechens oder Vergehens (Art. 255 Abs. 1 lit. a StPO) selbstständig anordnen. Blutproben, Proben bei Dritten oder Massenuntersuchungen bedürfen hingegen der Anordnung durch die Staatsanwaltschaft bzw. das ZMG.",
+        tip: "Verhältnismässigkeit prüfen (Art. 197 StPO): Bei leichten Vergehen muss eine hinreichende Tatschwere oder Wiederholungsgefahr begründet sein (BGE-Praxis zur DNA-Profilierung)."
+      },
+      {
+        id: 11,
+        category: "StPO",
+        article: "Art. 243 StPO",
+        difficulty: "Praxis-Fall",
+        question: "Bei einer von der Staatsanwaltschaft angeordneten Hausdurchsuchung wegen Verdachts auf Urkundenfälschung stösst du im Keller zufällig auf 500 Gramm Kokain und eine Feinwaage. Was sind deine gesetzlichen Pflichten nach Art. 243 StPO?",
+        options: [
+          "Die Gegenstände als Zufallsfunde sicherstellen und unverzüglich der Staatsanwaltschaft melden und übergeben.",
+          "Die Gegenstände liegen lassen, da sie nicht vom Durchsuchungsbefehl erfasst sind.",
+          "Die Gegenstände sofort vernichten, da sonst ein Beweisverwertungsverbot greift.",
+          "Erst ein neues ZMG-Urteil abwarten, bevor die Drogen angefasst werden dürfen."
+        ],
+        correct: 0,
+        explanation: "Zufallsfunde – also Gegenstände, die auf andere Straftaten hinweisen als jene, wegen derer die Durchsuchung durchgeführt wird – sind nach Art. 243 Abs. 1 StPO sicherzustellen. Gemäss Art. 243 Abs. 2 StPO sind sie der Staatsanwaltschaft unverzüglich mit einem Bericht zu übergeben, welche über das weitere Vorgehen entscheidet.",
+        tip: "Zufallsfunde dürfen nicht gezielt gesucht werden («Fishing Expedition» ist unzulässig), aber was bei rechtmässiger Durchsuchung offen zutage tritt, wird nach Art. 243 StPO gesichert."
+      },
+      {
+        id: 12,
+        category: "StPO",
+        article: "Art. 141 Abs. 2 StPO",
+        difficulty: "Prüfungs-Falle",
+        question: "Ein Polizist führt eine Hausdurchsuchung durch, obwohl weder ein Befehl der Staatsanwaltschaft noch Gefahr im Verzug vorlag (Verletzung einer Gültigkeitsvorschrift). Dabei findet er eine Tatwaffe eines Tötungsdelikts. Darf die Tatwaffe im Prozess verwertet werden?",
+        options: [
+          "Ja, sofern ihre Verwertung zur Aufklärung einer schweren Straftat (hier Tötungsdelikt) unerlässlich ist.",
+          "Nein, in der Schweiz gilt bei jedem Formfehler die strenge «Fruit of the poisonous tree»-Doktrin ohne Ausnahme.",
+          "Ja, aber nur wenn der Beschuldigte damit einverstanden ist.",
+          "Nur im Zivilprozess, niemals im Strafprozess."
+        ],
+        correct: 0,
+        explanation: "Während Beweise aus verbotenen Beweiserhebungsmethoden (Folter, Drohung, Art. 140 StPO) absolut unverwertbar sind (Art. 141 Abs. 1 StPO), gilt bei Verletzung von Gültigkeitsvorschriften (Art. 141 Abs. 2 StPO) eine Interessenabwägung: Der Beweis darf verwertet werden, wenn er zur Aufklärung schwerer Straftaten unerlässlich ist.",
+        tip: "Merke das 3-Stufen-System von Art. 141 StPO: Abs. 1 = absolut unverwertbar; Abs. 2 = relativ unverwertbar (verwertbar bei schweren Straftaten); Abs. 3 = Ordnungsvorschriften (grundsätzlich verwertbar)."
+      },
+
+      // --- StGB (10 Fragen) ---
+      {
+        id: 13,
+        category: "StGB",
+        article: "Art. 138 vs. Art. 139 StGB",
+        difficulty: "Praxis-Fall",
+        question: "Ein Aussendienstmitarbeiter erhält von seinem Arbeitgeber ein Firmen-MacBook zur geschäftlichen Nutzung. Als er in finanzielle Schwierigkeiten gerät, verkauft er das MacBook auf einer Online-Plattform und behält das Geld. Welcher Tatbestand ist erfüllt?",
+        options: [
+          "Veruntreuung (Art. 138 Ziff. 1 StGB).",
+          "Diebstahl (Art. 139 Ziff. 1 StGB).",
+          "Unrechtmässige Aneignung (Art. 137 Ziff. 1 StGB).",
+          "Raub (Art. 140 StGB)."
+        ],
+        correct: 0,
+        explanation: "Beim Diebstahl (Art. 139 StGB) bricht der Täter fremden Gewahrsam. Hier hatte der Mitarbeiter das MacBook jedoch bereits im Alleingewahrsam, weil es ihm vom Arbeitgeber anvertraut worden war. Die unrechtmässige Aneignung einer anvertrauten beweglichen Sache erfüllt den Tatbestand der Veruntreuung (Art. 138 Ziff. 1 StGB).",
+        tip: "Prüfungsschema Vermögensdelikte: Wurde fremder Gewahrsam gebrochen? Ja -> Diebstahl (Art. 139). Nein, Sache war anvertraut -> Veruntreuung (Art. 138). Nein, Sache nicht anvertraut (z.B. Fundgegenstand) -> Unrechtmässige Aneignung (Art. 137)."
+      },
+      {
+        id: 14,
+        category: "StGB",
+        article: "Art. 172ter StGB",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Ein Ladendieb entwendet in einem Detailhandelsgeschäft Waren im Gesamtwert von CHF 240.–. Welches Delikt liegt vor und wie wird es verfolgt?",
+        options: [
+          "Geringfügiger Diebstahl (Art. 139 i.V.m. Art. 172ter StGB) – Übertretung, Verfolgung nur auf Strafantrag.",
+          "Einfacher Diebstahl (Art. 139 Ziff. 1 StGB) – Verbrechen, Offizialdelikt.",
+          "Veruntreuung (Art. 138 StGB) – Offizialdelikt.",
+          "Unrechtmässige Verwendung von Vermögenswerten (Art. 141bis StGB) – Offizialdelikt."
+        ],
+        correct: 0,
+        explanation: "Gemäss konstanter bundesgerichtlicher Rechtsprechung liegt die Grenze für geringfügige Vermögensdelikte nach Art. 172ter StGB bei CHF 300.–. Liegt der Deliktsbetrag bei CHF 300.– oder darunter (und greift keine Qualifikation wie Banden- oder Gewerbsmässigkeit), wird die Tat nur auf Antrag mit Busse bestraft (Übertretung).",
+        tip: "Wichtig für die Rapportierung: Bei Ladendiebstählen bis CHF 300.– unbedingt prüfen, ob ein gültiger Strafantrag des Geschädigten (innert 3 Monaten, Art. 31 StGB) vorliegt!"
+      },
+      {
+        id: 15,
+        category: "StGB",
+        article: "Art. 140 Ziff. 1 StGB",
+        difficulty: "Praxis-Fall",
+        question: "Ein Täter schleicht sich von hinten an eine Fussgängerin heran und reisst ihr mit einem kräftigen Ruck die Handtasche von der Schulter, sodass der Lederriemen reisst und die Frau zu Boden stürzt. Wie ist die Tat zu qualifizieren?",
+        options: [
+          "Raub (Art. 140 Ziff. 1 StGB).",
+          "Diebstahl in Idealkonkurrenz mit Sachbeschädigung.",
+          "Erpressung (Art. 156 StGB).",
+          "Unrechtmässige Aneignung (Art. 137 StGB)."
+        ],
+        correct: 0,
+        explanation: "Wer einen Diebstahl begeht, indem er an einer Person Gewalt verübt oder sie mit gegenwärtiger Gefahr für Leib oder Leben bedroht, macht sich des Raubes (Art. 140 Ziff. 1 StGB) schuldig. Das gewaltsame Entreissen einer am Körper getragenen Tasche unter Überwindung physischen Widerstands des Opfers gilt nach Bundesgericht als Gewalt gegen eine Person.",
+        tip: "Wird eine Tasche hingegen völlig unbemerkt und ohne Kraftaufwand vom Stuhl oder aus einem offenen Einkaufswagen genommen, fehlt die Gewalt gegen die Person -> Diebstahl (Art. 139 StGB)."
+      },
+      {
+        id: 16,
+        category: "StGB",
+        article: "Art. 146 StGB",
+        difficulty: "Ermittler-Spezialwissen",
+        question: "Welches spezifische Tatbestandsmerkmal grenzt den strafbaren Betrug (Art. 146 StGB) von einer blossen zivilrechtlichen Vertragsverletzung bzw. straflosen Lüge ab?",
+        options: [
+          "Die Arglist der Täuschung.",
+          "Ein Deliktsbetrag von mindestens CHF 1'000.–.",
+          "Die Verwendung einer gefälschten Urkunde.",
+          "Die Tatbegehung durch mindestens zwei Mittäter."
+        ],
+        correct: 0,
+        explanation: "Betrug nach Art. 146 Abs. 1 StGB setzt eine arglistige Täuschung voraus. Arglist liegt vor bei einem Lügengebäude, besonderen Machenschaften oder wenn der Täter voraussehen kann, dass das Opfer eine Überprüfung aufgrund eines besonderen Vertrauensverhältnisses unterlässt oder diese nicht zumutbar/möglich ist. Wer sich durch ein Mindestmass an Aufmerksamkeit selbst hätte schützen können, wurde nicht arglistig getäuscht (Opfermitverantwortung).",
+        tip: "Bei Betrugsermittlungen in Einvernahmen immer gezielt abklären: Welche konkreten Täuschungshandlungen erfolgten, und warum war eine Überprüfung für das Opfer nicht möglich oder unzumutbar?"
+      },
+      {
+        id: 17,
+        category: "StGB",
+        article: "Art. 122 vs. Art. 123 StGB",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Bei einer Auseinandersetzung vor einem Club schlägt Täter A dem Opfer B gezielt mit der Faust ins Gesicht. Durch den Schlag erblindet B dauerhaft auf dem linken Auge. Welcher Tatbestand liegt objektiv vor?",
+        options: [
+          "Schwere Körperverletzung (Art. 122 Abs. 2 StGB – Offizialdelikt).",
+          "Einfache Körperverletzung (Art. 123 Ziff. 1 StGB – Antragsdelikt).",
+          "Tätlichkeiten (Art. 126 Abs. 1 StGB – Übertretung).",
+          "Raufhandel (Art. 133 StGB)."
+        ],
+        correct: 0,
+        explanation: "Gemäss Art. 122 Abs. 2 StGB begeht eine schwere Körperverletzung, wer vorsätzlich das Gesicht eines Menschen arg und bleibend entstellt oder ein wichtiges Organ oder Glied verstümmelt oder unbrauchbar macht (hier Verlust des Sehvermögens auf einem Auge). Es handelt sich um ein schweres Verbrechen und ein Offizialdelikt (Freiheitsstrafe von 1 bis zu 10 Jahren).",
+        tip: "Achte bei Schlägen gegen den Kopf auch auf eine allfällige Lebensgefahr (Art. 122 Abs. 1 StGB) – immer rechtsmedizinische/ärztliche Befunde sichern!"
+      },
+      {
+        id: 18,
+        category: "StGB",
+        article: "Art. 123 Ziff. 2 & Art. 55a StGB",
+        difficulty: "Praxis-Fall",
+        question: "Du rückst zu einem Einsatz wegen häuslicher Gewalt aus. Die Ehefrau weist Hämatome am Arm auf, die ihr Ehemann ihr soeben zugefügt hat. Am nächsten Tag ruft sie auf dem Polizeiposten an und erklärt: «Wir haben uns versöhnt, ich ziehe meine Anzeige zurück und will kein Verfahren.» Wie reagierst du?",
+        options: [
+          "Du erklärst ihr, dass einfache Körperverletzung in der Ehe ein Offizialdelikt ist, rapportierst den Fall an die Staatsanwaltschaft und verweist auf deren alleinige Zuständigkeit für eine Sistierung (Art. 55a StGB).",
+          "Du vernichtest den Rapport, da ein gültiger Rückzug des Strafantrags vorliegt.",
+          "Du stellst das Verfahren als Ermittler selbstständig gemäss Art. 55a StGB ein.",
+          "Du büsst den Ehemann direkt vor Ort mit einer Ordnungsbusse."
+        ],
+        correct: 0,
+        explanation: "Einfache Körperverletzung (Art. 123 Ziff. 2 Abs. 3–5 StGB), wiederholte Tätlichkeiten (Art. 126 Abs. 2 StGB), Drohung (Art. 180 Abs. 2 StGB) und Nötigung (Art. 181 StGB) gegen den Ehegatten oder Lebenspartner sind Offizialdelikte. Die Polizei muss von Amtes wegen rapportieren. Nur die Staatsanwaltschaft kann das Verfahren unter den Voraussetzungen von Art. 55a StGB sistieren.",
+        tip: "Verletzungen immer sofort fotografisch dokumentieren und ein Arztzeugnis/IRMM-Gutachten veranlassen, da das Opfer später oft vom Zeugnisverweigerungsrecht (Art. 168 StPO) Gebrauch macht!"
+      },
+      {
+        id: 19,
+        category: "StGB",
+        article: "Art. 180 vs. Art. 181 StGB",
+        difficulty: "Prüfungs-Falle",
+        question: "Worin liegt der wesentliche Unterschied zwischen Drohung (Art. 180 StGB) und Nötigung (Art. 181 StGB)?",
+        options: [
+          "Die Drohung versetzt das Opfer in Schrecken oder Angst (Antragsdelikt); die Nötigung zwingt das Opfer zu einem bestimmten Tun, Unterlassen oder Dulden (Offizialdelikt).",
+          "Drohung ist immer ein Offizialdelikt, Nötigung immer ein Antragsdelikt.",
+          "Nötigung ist nur im Strassenverkehr möglich.",
+          "Für eine Drohung braucht es zwingend eine Schusswaffe."
+        ],
+        correct: 0,
+        explanation: "Bei der Drohung (Art. 180 Abs. 1 StGB) genügt es, jemanden durch schwere Drohung in Schrecken oder Angst zu versetzen (grundsätzlich Antragsdelikt, ausser im häuslichen Bereich). Bei der Nötigung (Art. 181 StGB) wird die Androhung ernstlicher Nachteile oder Gewalt als Mittel eingesetzt, um eine Verhaltenssteuerung (Tun, Unterlassen oder Dulden) zu erzwingen. Nötigung ist stets ein Offizialdelikt.",
+        tip: "Beispiel: «Ich bringe dich um!» = Drohung (Art. 180). «Wenn du die Anzeige nicht zurückziehst, bringe ich dich um!» = Nötigung (Art. 181, Offizialdelikt!)."
+      },
+      {
+        id: 20,
+        category: "StGB",
+        article: "Art. 285 vs. Art. 286 StGB",
+        difficulty: "Basis & Pflichtwissen",
+        question: "Bei einer polizeilichen Anhaltung weigert sich ein Demonstrant aufzustehen, macht sich schwer und klammert sich an ein Geländer, ohne jedoch Polizisten zu schlagen, zu treten oder zu bedrohen. Welcher Tatbestand ist erfüllt?",
+        options: [
+          "Hinderung einer Amtshandlung (Art. 286 StGB).",
+          "Gewalt und Drohung gegen Behörden und Beamte (Art. 285 Ziff. 1 StGB).",
+          "Landfriedensbruch (Art. 260 StGB).",
+          "Amtsanmassung (Art. 287 StGB)."
+        ],
+        correct: 0,
+        explanation: "Wer sich einer Amtshandlung bloss passiv widersetzt, sich sperrt oder wegläuft, ohne aktive Gewalt gegen Beamte anzuwenden oder diese zu bedrohen, erfüllt den Tatbestand der Hinderung einer Amtshandlung (Art. 286 StGB; Vergehen, Geldstrafe bis 30 Tagessätze). Aktive Gewaltanwendung oder Drohung gegen Beamte fällt hingegen unter Art. 285 StGB (Freiheitsstrafe bis zu 3 Jahren oder Geldstrafe).",
+        tip: "Im Rapport präzise beschreiben, ob aktiver Krafteinsatz gegen den Beamten (Stossen, Treten, Schlagen -> Art. 285) oder bloss passiver Widerstand/Sich-Sperren (Art. 286) vorlag."
+      },
+      {
+        id: 21,
+        category: "StGB",
+        article: "Art. 251 & Art. 110 Abs. 4 StGB",
+        difficulty: "Ermittler-Spezialwissen",
+        question: "Was unterscheidet die Urkundenfälschung im engeren Sinn von der Falschbeurkundung gemäss Art. 251 Ziff. 1 StGB?",
+        options: [
+          "Bei der Urkundenfälschung i.e.S. stimmt der wirkliche nicht mit dem scheinbaren Aussteller überein (unechte Urkunde); bei der Falschbeurkundung ist der Aussteller echt, aber der Inhalt einer Urkunde mit erhöhter Glaubwürdigkeit ist unwahr.",
+          "Falschbeurkundung betrifft nur digitale PDF-Dateien, Urkundenfälschung nur Papierdokumente.",
+          "Falschbeurkundung ist straflos, wenn kein finanzieller Schaden entsteht.",
+          "Urkundenfälschung begehen nur Privatpersonen, Falschbeurkundung nur Beamte (Art. 317 StGB)."
+        ],
+        correct: 0,
+        explanation: "Art. 251 Ziff. 1 StGB erfasst zwei Varianten: Die Urkundenfälschung i.e.S. (Herstellen einer unechten oder Verfälschen einer echten Urkunde – Täuschung über die Identität des Ausstellers) und die Falschbeurkundung (inhaltlich unwahre Beurkundung einer rechtlich erheblichen Tatsache, sofern dem Schriftstück objektiv eine erhöhte Glaubwürdigkeit zukommt, z.B. kaufmännische Buchführung oder öffentliche Register).",
+        tip: "Eine einfache schriftliche Lüge in einem normalen Brief oder einer unrichtigen Rechnung ist noch keine Falschbeurkundung – es braucht die erhöhte Glaubwürdigkeit!"
+      },
+      {
+        id: 22,
+        category: "StGB",
+        article: "Art. 260bis StGB",
+        difficulty: "Prüfungs-Falle",
+        question: "Für welches der folgenden Delikte sind strafbare Vorbereitungshandlungen gemäss Art. 260bis StGB NICHT unter Strafe gestellt?",
+        options: [
+          "Gewerbsmässiger Betrug (Art. 146 Abs. 2 StGB).",
+          "Vorsätzliche Tötung (Art. 111 StGB) und Mord (Art. 112 StGB).",
+          "Raub (Art. 140 StGB).",
+          "Brandstiftung (Art. 221 StGB) und Geiselnahme (Art. 185 StGB)."
+        ],
+        correct: 0,
+        explanation: "Art. 260bis Abs. 1 StGB enthält einen abschliessenden Katalog (Numerus clausus) schwerer Gewalt- und Gemeingefahrendelikte: vorsätzliche Tötung, Mord, schwere Körperverletzung, Raub, Freiheitsberaubung/Entführung, Geiselnahme, Brandstiftung sowie Völkermord/Verbrechen gegen die Menschlichkeit/Kriegsverbrechen. Vermögensdelikte ohne Gewalt wie Diebstahl oder Betrug sind davon nicht erfasst.",
+        tip: "Wichtig bei der Einordnung von Vorfeld-Hinweisen: Planmässige technische/organisatorische Vorkehrungen für einen Raub sind bereits nach Art. 260bis StGB strafbar – für einen Einbruchdiebstahl hingegen noch nicht (erst ab Versuchsbeginn, Art. 22 StGB)."
+      }
+    ];
+
+    // State
+    let state = {
+      answers: {},       // { [questionId]: selectedIndex }
+      bookmarks: [],     // [questionId]
+      filter: "ALL",     // ALL | StPO | StGB | BOOKMARK | WRONG
+      mode: "QUIZ",      // QUIZ | CATALOG
+      currentIndex: 0,
+      order: QUESTIONS.map(q => q.id)
+    };
+
+    // Load from localStorage
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("kapo_uri_ermittler_prep_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.answers = parsed.answers || {};
+          state.bookmarks = parsed.bookmarks || [];
+        }
+      } catch (e) {
+        console.warn("Konnte Speicherstand nicht laden", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("kapo_uri_ermittler_prep_v1", JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks
+        }));
+      } catch (e) {
+        console.warn("Konnte Speicherstand nicht sichern", e);
+      }
+    }
+
+    function getFilteredQuestions() {
+      const ordered = state.order
+        .map(id => QUESTIONS.find(q => q.id === id))
+        .filter(Boolean);
+
+      return ordered.filter(q => {
+        if (state.filter === "StPO") return q.category === "StPO";
+        if (state.filter === "StGB") return q.category === "StGB";
+        if (state.filter === "BOOKMARK") return state.bookmarks.includes(q.id);
+        if (state.filter === "WRONG") {
+          return state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+    }
+
+    function updateHeaderStats() {
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const total = QUESTIONS.length;
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => {
+        const q = QUESTIONS.find(item => item.id === id);
+        return q && state.answers[id] === q.correct;
+      }).length;
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progressPct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById("stat-answered").textContent = `${answeredCount}/${total}`;
+      document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("stat-bookmarks").textContent = state.bookmarks.length;
+      document.getElementById("progress-bar").style.width = `${progressPct}%`;
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(item => item !== id);
+      } else {
+        state.bookmarks.push(id);
+      }
+      saveState();
+      updateHeaderStats();
+      render();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (state.answers[questionId] !== undefined) return;
+      state.answers[questionId] = optionIndex;
+      saveState();
+      updateHeaderStats();
+      render();
+    }
+
+    function renderQuestionCard(q, index, total, showSolutionDirectly = false) {
+      const userAnswer = state.answers[q.id];
+      const isAnswered = userAnswer !== undefined || showSolutionDirectly;
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHtml = q.options.map((optText, idx) => {
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) {
+            cls += " correct";
+          } else if (userAnswer === idx && idx !== q.correct) {
+            cls += " wrong";
+          }
+        }
+        return `
+          <button class="${cls}" ${isAnswered ? "disabled" : ""} onclick="selectAnswer(${q.id}, ${idx})">
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join("");
+
+      let explanationHtml = "";
+      if (isAnswered) {
+        const wasCorrect = userAnswer === q.correct;
+        const statusClass = showSolutionDirectly ? "" : (wasCorrect ? "is-correct" : "is-wrong");
+        const statusTitle = showSolutionDirectly
+          ? `Lösung: ${letters[q.correct]}`
+          : (wasCorrect ? "✓ Richtig gelöst!" : `✕ Falsch – Richtige Antwort: ${letters[q.correct]}`);
+
+        explanationHtml = `
+          <div class="explanation ${statusClass}">
+            <div class="explanation-title">${statusTitle}</div>
+            <div>${q.explanation}</div>
+            <div class="praxis-tip"><strong>Ermittler-Praxis:</strong> ${q.tip}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-meta">
+            <div class="tags">
+              <span class="tag ${q.category === "StPO" ? "tag-stpo" : "tag-stgb"}">${q.category}</span>
+              <span class="tag tag-art">${q.article}</span>
+              <span class="tag tag-art">${q.difficulty}</span>
+            </div>
+            <button class="bookmark-btn ${isBookmarked ? "bookmarked" : ""}" onclick="toggleBookmark(${q.id})">
+              ${isBookmarked ? "★ Gemerkt" : "☆ Merken"}
+            </button>
+          </div>
+          <div class="question-number">Aufgabe ${index + 1} von ${total} (ID #${q.id})</div>
+          <div class="question-text">${q.question}</div>
+          <div class="options-list">${optionsHtml}</div>
+          ${explanationHtml}
+        </article>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("app-root");
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        root.innerHTML = `
+          <div class="card empty-state">
+            <h3>Keine Aufgaben in dieser Ansicht</h3>
+            <p style="margin-top:0.5rem;">Wähle oben einen anderen Filter (z. B. «Alle») oder setze Aufgaben auf deine Merkliste.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.mode === "CATALOG") {
+        root.innerHTML = filtered
+          .map((q, idx) => renderQuestionCard(q, idx, filtered.length, true))
+          .join("");
+        return;
+      }
+
+      // Quiz Mode
+      if (state.currentIndex >= filtered.length) {
+        state.currentIndex = 0;
+      }
+
+      const currentQ = filtered[state.currentIndex];
+      const cardHtml = renderQuestionCard(currentQ, state.currentIndex, filtered.length, false);
+
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === filtered.length - 1;
+
+      root.innerHTML = `
+        ${cardHtml}
+        <div class="quiz-nav">
+          <button ${isFirst ? "disabled" : ""} onclick="prevQuestion()">← Vorherige</button>
+          <span style="font-size:0.85rem; color: var(--text-secondary);">
+            Frage ${state.currentIndex + 1} / ${filtered.length}
+          </span>
+          ${isLast
+            ? `<button class="btn-primary" onclick="showSummary()">Auswertung anzeigen ✓</button>`
+            : `<button class="btn-primary" onclick="nextQuestion()">Nächste →</button>`
+          }
+        </div>
+      `;
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function showSummary() {
+      const root = document.getElementById("app-root");
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const correctCount = answeredIds.filter(id => {
+        const q = QUESTIONS.find(item => item.id === id);
+        return q && state.answers[id] === q.correct;
+      }).length;
+      const wrongCount = answeredIds.length - correctCount;
+      const pct = answeredIds.length > 0 ? Math.round((correctCount / answeredIds.length) * 100) : 0;
+
+      let feedback = "Solide Basis! Wiederhole die markierten und falsch beantworteten Artikel gezielt vor dem Assessment.";
+      if (pct >= 85 && answeredIds.length >= 18) {
+        feedback = "Hervorragendes Ermittler-Niveau! Du beherrschst die Fallstricke von StPO (inkl. Revision 2024) und StGB sicher.";
+      } else if (answeredIds.length < 10) {
+        feedback = "Du hast erst einen Teil der Aufgaben gelöst. Arbeite alle 22 Fälle durch für eine realistische Standortbestimmung.";
+      }
+
+      root.innerHTML = `
+        <div class="card">
+          <h2>Standortbestimmung – Ermittler-Prep</h2>
+          <p style="color: var(--text-secondary); margin-top: 0.4rem;">${feedback}</p>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="big">${correctCount} / ${total}</div>
+              <div class="label">Richtig gelöst</div>
+            </div>
+            <div class="summary-box">
+              <div class="big">${pct}%</div>
+              <div class="label">Erfolgsquote</div>
+            </div>
+            <div class="summary-box">
+              <div class="big">${wrongCount}</div>
+              <div class="label">Noch zu wiederholen</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="switchToQuizStart()">Zurück zu Frage 1</button>
+            <button onclick="filterWrong()">Falsche Aufgaben üben (${wrongCount})</button>
+            <button onclick="switchToCatalog()">Alle Lösungen ansehen</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchToQuizStart() {
+      state.mode = "QUIZ";
+      state.currentIndex = 0;
+      syncButtons();
+      render();
+    }
+
+    function filterWrong() {
+      state.filter = "WRONG";
+      state.mode = "QUIZ";
+      state.currentIndex = 0;
+      syncButtons();
+      render();
+    }
+
+    function switchToCatalog() {
+      state.mode = "CATALOG";
+      syncButtons();
+      render();
+    }
+
+    function syncButtons() {
+      document.querySelectorAll("#category-filters button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+      document.getElementById("mode-quiz").classList.toggle("active", state.mode === "QUIZ");
+      document.getElementById("mode-catalog").classList.toggle("active", state.mode === "CATALOG");
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#category-filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIndex = 0;
+        syncButtons();
+        render();
+      });
+    });
+
+    document.getElementById("mode-quiz").addEventListener("click", () => {
+      state.mode = "QUIZ";
+      syncButtons();
+      render();
+    });
+
+    document.getElementById("mode-catalog").addEventListener("click", () => {
+      state.mode = "CATALOG";
+      syncButtons();
+      render();
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIndex = 0;
+      render();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (confirm("Möchtest du deinen gesamten Lernfortschritt wirklich zurücksetzen?")) {
+        state.answers = {};
+        state.bookmarks = [];
+        state.currentIndex = 0;
+        saveState();
+        updateHeaderStats();
+        render();
+      }
+    });
+
+    // Init
+    loadState();
+    updateHeaderStats();
+    render();
+  </script>
+</body>
+</html>
